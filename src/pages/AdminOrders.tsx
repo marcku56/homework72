@@ -1,7 +1,6 @@
-
 import { useAppDispatch, useAppSelector } from '../app/hooks';
 import { fetchOrders, completeOrder } from '../app/ordersSlice.ts';
-import { fetchDishes } from '../app/dishesSlice.tsx';
+import { fetchDishes } from '../app/dishesSlice.ts';
 import {useEffect} from "react";
 
 const AdminOrders = () => {
@@ -44,7 +43,8 @@ const AdminOrders = () => {
                                                 if (!dish) return null;
                                                 orderTotal += dish.price * count;
                                                 return (
-                                                    <p className="mb-1" key={dishId}><strong>{count}x</strong>
+                                                    <p className="mb-1" key={dishId}>
+                                                        <strong>{count}x</strong>
                                                         {dish.title} ({dish.price * count} KGS)
                                                     </p>
                                                 );
@@ -53,7 +53,7 @@ const AdminOrders = () => {
                                                 Delivery: {deliveryCost} KGS
                                             </p>
                                             <small className="text-secondary">
-                                                Client: {order.customer.name} ({order.customer.phone})
+                                                Client: {order.user.name} <br/> Phone: {order.user.phone} <br/> Address: {order.user.address}
                                             </small>
                                         </div>
                                         <div className="text-end">

@@ -18,7 +18,7 @@ export const fetchOrders = createAsyncThunk('orders/fetchAll', async () => {
     return Object.keys(data).map((key) => ({
         id: key,
         dishes: data[key].dishes,
-        customer: data[key].customer,
+        user: data[key].user,
     }));
 });
 
@@ -26,9 +26,12 @@ export const createOrder = createAsyncThunk('orders/create', async (order: ApiOr
     await axiosApi.post('/orders.json', order);
 });
 
-export const completeOrder = createAsyncThunk('orders/complete', async (id: string) => {
-    await axiosApi.delete(`/orders.json/${id}.json`);
-});
+export const completeOrder = createAsyncThunk(
+    'orders/complete',
+    async (id: string) => {
+        await axiosApi.delete(`/orders/${id}.json`);
+    }
+);
 
 const ordersSlice = createSlice({
     name: 'orders',
@@ -36,9 +39,12 @@ const ordersSlice = createSlice({
     reducers: {},
     extraReducers: (builder) => {
         builder
-            .addCase(fetchOrders.pending, (state) => { state.loading = true; })
-            .addCase(fetchOrders.fulfilled, (state, action) => { state.loading = false; state.items = action.payload; })
-            .addCase(fetchOrders.rejected, (state) => { state.loading = false; });
+            .addCase(fetchOrders.pending, (state) =>
+            { state.loading = true; })
+            .addCase(fetchOrders.fulfilled, (state, action) =>
+            { state.loading = false; state.items = action.payload; })
+            .addCase(fetchOrders.rejected, (state) =>
+            { state.loading = false; });
     },
 });
 

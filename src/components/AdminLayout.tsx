@@ -1,6 +1,4 @@
-import { Link } from 'react-router-dom';
-import AdminDishes from "../pages/AdminDishes.tsx";
-import AdminOrders from "../pages/AdminOrders.tsx";
+import {Link, Outlet} from 'react-router-dom';
 
 const AdminLayout = () => {
     return (
@@ -14,9 +12,8 @@ const AdminLayout = () => {
                     </div>
                 </div>
             </nav>
-            <div>
-                <AdminDishes/>
-                <AdminOrders/>
+            <div className="container">
+                <Outlet />
             </div>
         </>
     );

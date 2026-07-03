@@ -26,13 +26,19 @@ export const addDish = createAsyncThunk('dishes/add', async (dish: DishApi) => {
     await axiosApi.post('/dishes.json', dish);
 });
 
-export const updateDish = createAsyncThunk('dishes/update', async ({ id, dish }: { id: string; dish: DishApi }) => {
-    await axiosApi.put(`/dishes.json/${id}.json`, dish);
-});
+export const updateDish = createAsyncThunk(
+    'dishes/update',
+    async ({ id, dish }: { id: string; dish: DishApi }) => {
+        await axiosApi.put(`/dishes/${id}.json`, dish);
+    }
+);
 
-export const deleteDish = createAsyncThunk('dishes/delete', async (id: string) => {
-    await axiosApi.delete(`/dishes.json/${id}.json`);
-});
+export const deleteDish = createAsyncThunk(
+    'dishes/delete',
+    async (id: string) => {
+        await axiosApi.delete(`/dishes/${id}.json`);
+    }
+);
 
 const dishesSlice = createSlice({
     name: 'dishes',
@@ -40,9 +46,12 @@ const dishesSlice = createSlice({
     reducers: {},
     extraReducers: (builder) => {
         builder
-            .addCase(fetchDishes.pending, (state) => { state.loading = true; })
-            .addCase(fetchDishes.fulfilled, (state, action) => { state.loading = false; state.items = action.payload; })
-            .addCase(fetchDishes.rejected, (state) => { state.loading = false; });
+            .addCase(fetchDishes.pending, (state) =>
+            { state.loading = true; })
+            .addCase(fetchDishes.fulfilled, (state, action) =>
+            { state.loading = false; state.items = action.payload; })
+            .addCase(fetchDishes.rejected, (state) =>
+            { state.loading = false; });
     },
 });
 

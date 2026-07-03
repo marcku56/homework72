@@ -30,7 +30,7 @@ const AdminDishes = ()=> {
         setIsFormOpen(true);
     };
 
-    const handleSave = async (e: React.FormEvent) => {
+    const handleSave = async (e: React.SyntheticEvent) => {
         e.preventDefault();
         if (editingId) {
             await dispatch(updateDish({ id: editingId, dish: form }));
@@ -108,7 +108,7 @@ const AdminDishes = ()=> {
                     {dishes.map(dish => (
                         <div key={dish.id} className="list-group-item d-flex align-items-center justify-content-between">
                             <div className="d-flex align-items-center">
-                                <img src={dish.image} alt={dish.title} style={{ width: '60px', height: '50px', objectFit: 'cover' }} className="me-3 rounded" />
+                                <img src={dish.image} alt={dish.title} className="me-3 rounded w-25 h-25" />
                                 <div>
                                     <h5 className="mb-0">{dish.title}</h5>
                                     <strong className="text-muted">{dish.price} KGS</strong>

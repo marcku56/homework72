@@ -23,13 +23,13 @@ export interface OrderCustomer {
 
 export interface ApiOrder {
     dishes: { [dishId: string]: number };
-    customer: OrderCustomer;
+    user: OrderCustomer;
 }
 
 export interface Order {
     id: string;
     dishes: { [dishId: string]: number };
-    customer: OrderCustomer;
+    user: OrderCustomer;
 }
 
 export interface ApiOrders {
